@@ -1,46 +1,51 @@
-import Card from "../components/homepage/Card"
-import { useEffect, useState } from "react"
-import Loading from "../components/common/Loading"
-import RefreshBtn from "../components/homepage/RefreshBtn"
+import { useState, useEffect } from 'react'
+import ProductCard from '../components/homepage/ProductCard'
+import UserCard from '../components/homepage/UserCard'
+import CommentCard from '../components/homepage/CommentCard'
+import Navbar from "../components/common/Navbar"
 
 const Homepage = () => {
-    const [users, setUsers] = useState([])
-    const [loading, setLoading] = useState(false)
-    const [refresh, setRefresh] = useState(false)
+    const [loading, setLoading] = useState(true)
+    const [activeTab, setActiveTab] = useState("products")
+    const [items, setItems] = useState([])
 
-    const getUsers = async () => {
+    const fetchItems = async () => {
         try {
-            setLoading(true)
-            const res = await fetch("https://jsonplaceholder.typicode.com/users")
-            if (res.ok) {
-                const data = await res.json()
-                setUsers(data)
-            }
+            const res = await fetch(`https://dummyjson.com/${activeTab}`)
+            const data = await res.json()
+            console.log(data)
+            setItems(data[activeTab])
         } catch (error) {
             console.error(error)
-        } finally {
+        }
+        finally {
             setLoading(false)
         }
     }
 
     useEffect(() => {
-        getUsers()
-    }, [refresh])
+        fetchItems()
+    }, [activeTab])
 
     return (
-        <>
-            <RefreshBtn setRefresh={setRefresh} />
-
-            <div className='relative w-full min-h-screen h-fit bg-amber-50 grid sm:grid-cols-2 md:grid-cols-3 gap-5 p-5'>
-                {
-                    loading && <Loading />
-                }
-
-                {!users.length && !loading && <p>No items found</p>}
-
-                {users.map(user => <Card key={user.id} user={user} />)}
+        <div className='w-full h-full'>
+            <Navbar />
+            <div className='flex items-center p-5'>
+                <button className={`border-b-4 text-lg p-3 ${activeTab === "products" ? "border-green-700 text-green-700" : "border-white"}`} onClick={() => {
+                    setActiveTab('products')
+                }}>Products</button>
+                <button className={`border-b-4 text-lg p-3 ${activeTab === "users" ? "border-green-700 text-green-700" : "border-white"}`} onClick={() => {
+                    setActiveTab('users')
+                }}>Users</button>
+                <button className={`border-b-4 text-lg p-3 ${activeTab === "comments" ? "border-green-700 text-green-700" : "border-white"}`} onClick={() => {
+                    setActiveTab('comments')
+                }}>Comments</button>
             </div>
-        </>
+
+            {!loading && <div className='grid grid-cols-3 gap-5 p-5'>
+                {items.map(item => activeTab === 'products' ? <ProductCard item={item} /> : activeTab === 'users' ? <UserCard item={item} /> : <CommentCard item={item} />)}
+            </div>}
+        </div>
     )
 }
 

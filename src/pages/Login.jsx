@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useAuthStore } from '../stores/authStore'
+import { useNavigate } from 'react-router'
 
 const Login = () => {
+    const navigate = useNavigate()
+    const { setAccessToken, setRefreshToken } = useAuthStore()
     const [formData, setFormData] = useState({ email: '', password: '' })
 
     const handleUserInput = (e) => {
@@ -8,6 +12,30 @@ const Login = () => {
             ...prevState,
             [e.target.name]: e.target.value
         }))
+    }
+
+    const login = async () => {
+        try {
+            const res = await fetch("https://dummyjson.com/auth/login", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: 'emilys',
+                    password: 'emilyspass',
+                    expiresInMins: 1, // optional, defaults to 60
+                }),
+            })
+
+            if (res.ok) {
+                const data = await res.json()
+                console.log(data)
+                setAccessToken(data.accessToken)
+                setRefreshToken(data.refreshToken)
+                navigate('/')
+            }
+        } catch (error) {
+            console.error(error)
+        }
     }
 
     return (
@@ -24,9 +52,7 @@ const Login = () => {
                     <input onChange={handleUserInput} placeholder='Enter your password' className='border border-zinc-300 rounded-sm px-2 py-1' type="password" name="password" id="password" />
                 </div>
 
-                <button onClick={() => {
-                    console.log(formData)
-                }} className='bg-green-800 text-white py-2 rounded-sm'>Sign in</button>
+                <button onClick={login} className='bg-green-800 text-white py-2 rounded-sm'>Sign in</button>
 
                 <button className='text-center hover:cursor-pointer hover:text-blue-900 text-sm text-zinc-400 font-light'>Don't have an account?</button>
 
