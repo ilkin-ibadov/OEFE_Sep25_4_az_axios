@@ -3,8 +3,10 @@ import ProductCard from '../components/homepage/ProductCard'
 import UserCard from '../components/homepage/UserCard'
 import CommentCard from '../components/homepage/CommentCard'
 import Navbar from "../components/common/Navbar"
+import { useTranslation } from 'react-i18next'
 
 const Homepage = () => {
+    const { t } = useTranslation()
     const [loading, setLoading] = useState(true)
     const [activeTab, setActiveTab] = useState("products")
     const [items, setItems] = useState([])
@@ -30,6 +32,7 @@ const Homepage = () => {
     return (
         <div className='w-full h-full'>
             <Navbar />
+            <h1>{t("aboutTitle")}</h1>
             <div className='flex items-center p-5'>
                 <button className={`border-b-4 text-lg p-3 ${activeTab === "products" ? "border-green-700 text-green-700" : "border-white"}`} onClick={() => {
                     setActiveTab('products')

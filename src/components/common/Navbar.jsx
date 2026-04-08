@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router"
 import { useAuthStore } from "../../stores/authStore"
 import { useThemeStore } from "../../stores/themeStore"
 import { Sun, Moon } from "lucide-react"
+import SelectLanguage from "./SelectLanguage"
 
 const Navbar = () => {
     const navigate = useNavigate()
@@ -25,6 +26,7 @@ const Navbar = () => {
             </div>
 
             <NavLink className="bg-green-700 text-white px-3 py-2" to="/login">Login</NavLink>
+            <SelectLanguage />
             <button className="bg-red-800 text-white px-3 py-2" onClick={handleLogout}>Log out</button>
         </div>
     )

@@ -47,7 +47,6 @@ api.interceptors.response.use(
 
             const {
                 refreshToken,
-                setAccessToken,
                 clearTokens,
             } = useAuthStore.getState();
 

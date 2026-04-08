@@ -1,0 +1,20 @@
+{
+    "navHome": "Главная",
+    "navCategories": "Категории",
+    "navContact": "Контакты",
+    "navBlog": "Блог",
+    "aboutTitle": "Узнайте, кто мы и чем занимаемся - О нас",
+    "learnAbout": "Узнайте о нас и наших преимуществах",
+    "readBlogs": "Читать блог",
+    "sellingProps": "Посмотрите на наши уникальные преимущества",
+    "seeProducts": "Посмотреть продукты",
+    "latestOngoings": "Последние новости",
+    "readAllBlogs": "Читать все статьи",
+    "faqTitle": "Часто задаваемые вопросы",
+    "askQuestion": "Задать вопрос",
+    "newsletterTitle": "Подпишитесь, чтобы получать информацию о скидках",
+    "emailPlaceholder": "person@email.com",
+    "footerProducts": "Продукты",
+    "footerLegal": "Юридические страницы",
+    "copyright": "Copyright © 2023 Renew Bariatrics, Inc"
+}

@@ -1,3 +1,4 @@
+import "./locales/i18n"
 import ForgotPassword from "./pages/ForgotPassword";
 import Homepage from "./pages/Homepage"
 import Login from "./pages/Login"
